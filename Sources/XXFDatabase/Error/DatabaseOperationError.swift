@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct DatabaseOperationError: Error, LocalizedError {
+public struct DatabaseOperationError: LocalizedError {
     public let underlyingError: Error
     public let file: String
     public let function: String
@@ -18,5 +18,17 @@ public struct DatabaseOperationError: Error, LocalizedError {
         Error at \(file):\(line) \(function)
         Underlying error: \(underlyingError.localizedDescription)
         """
+    }
+
+    public init(
+        underlyingError: Error,
+        file: String = #file,
+        function: String = #function,
+        line: UInt = #line
+    ) {
+        self.underlyingError = underlyingError
+        self.file = (file as NSString).lastPathComponent
+        self.function = function
+        self.line = line
     }
 }
